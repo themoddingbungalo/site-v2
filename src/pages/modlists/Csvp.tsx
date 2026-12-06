@@ -21,7 +21,7 @@ import {
 } from '../../content/install'
 import { guidePath } from '../../data/guides'
 import { readmePath } from '../../data/modlists'
-import { ext, pageTitle, site } from '../../data/site'
+import { asset, ext, pageTitle, site } from '../../data/site'
 import s from './Csvp.module.css'
 
 const NEXUS = 'https://www.nexusmods.com/skyrimspecialedition/mods/135701'
@@ -46,33 +46,32 @@ const profiles: Record<Profile, { cpu: string; gpu: string; vram: string; downlo
   main: {
     cpu: '12th Gen i5 (Ryzen 7) or higher',
     gpu: '30 Series (RX 6000) with 12 GB VRAM',
-    vram: 'Up to 10.5 GB',
-    download: '~147 GB',
-    install: '~178 GB',
-    total: '~325 GB',
-    count: '1881 mods · 1377 plugins · 126 ESPs',
+    vram: '12 GB cards',
+    download: '~160 GB',
+    install: '~230 GB',
+    total: '~390 GB',
+    count: '1894 mods · 1398 plugins · 122 ESP+ESMs',
   },
   perf: {
     cpu: '10th Gen i5 (Ryzen 5) or higher',
     gpu: '20 Series (VEGA) with 8 GB VRAM',
-    vram: 'Up to 7.5 GB',
-    download: '~133 GB',
-    install: '~183 GB',
-    total: '~316 GB',
-    count: '1863 mods · 1301 plugins · 125 ESPs',
+    vram: '8 GB cards',
+    download: '~160 GB',
+    install: '~230 GB',
+    total: '~390 GB',
+    count: '1894 mods · 1398 plugins · 122 ESP+ESMs',
   },
 }
 
 const hotkeys: [string, string][] = [
-  ['ENB', 'SHIFT + ENTER'],
-  ['Community Shaders', 'END'],
-  ['KreatE', 'HOME'],
+  ['SKSE Menu', 'F1'],
+  ['Community Shaders', '.'],
   ['Open Animation Replacer', 'SHIFT + O'],
   ['Immersive Equipment Displays', 'BACKSPACE'],
   ['Improved Camera SE', 'SHIFT + HOME'],
   ['SmoothCam toggle', 'UP ARROW'],
-  ['Switch shoulders', 'M4'],
-  ['Third person zoom', 'M5'],
+  ['Switch shoulders (SmoothCam)', 'M4'],
+  ['Third person zoom in / out', 'M5'],
   ['Simplest Horses', 'H'],
   ['iHUD / moreHUD', 'X'],
   ['Toggle HUD', 'N'],
@@ -107,8 +106,8 @@ const faqs: FaqItem[] = [
     q: 'Main or Performance — which do I want?',
     a: (
       <>
-        <p>The two versions are completely identical gameplay and backend systems-wise. The difference is strictly visual and performance focused: Main can use up to 10.5 GB of VRAM in the most taxing areas, while Performance uses downscaling and a different combination of flora mods to limit that to 7.5 GB.</p>
-        <p>As of update 2.1 Performance is also on ENB, and FrameGen ships as an optional for both versions — off by default so you can experiment after install.</p>
+        <p>The two versions are completely identical gameplay and backend systems-wise. The difference is strictly visual and performance focused: Main targets cards with 12 GB of VRAM and features dense foliage plus Northern Roads, while Performance uses downscaling and a different combination of flora mods to target 8 GB cards.</p>
+        <p>Community Shaders comes with built-in upscaling as well as FrameGen, and its features can be tweaked individually, so there is a lot of room for extra performance if you need it.</p>
       </>
     ),
   },
@@ -142,16 +141,16 @@ const shot = shotsFor('csvp')
 // The wide video is 2x2, so it plus the second video and the ten shots fill five
 // complete rows of this page's three-column grid.
 const shots: Shot[] = [
-  shot('markarth-entrance', 'The Dwemer gates of Markarth'),
-  shot('dragonbridge-sawmill', 'The sawmill at Dragon Bridge'),
-  shot('tundra-sunset', 'Sunset over the tundra'),
-  shot('morthal-swamp', 'Mist over the Morthal marshes'),
-  shot('whiterun-night', 'Whiterun by firelight at night'),
+  shot('markarth', "Markarth's Dwemer stonework"),
+  shot('dragon-bridge', 'The sawmill at Dragon Bridge'),
   shot('aetherium-forge', 'The Aetherium Forge'),
-  shot('khajiit-under-moon', 'A Khajiit caravan camped beneath Masser'),
-  shot('dead-dragon', "A dragon's bones still burning"),
-  shot('mage-snow', 'A mage on a snowbound ridge'),
-  shot('icy-lake', 'Moonlight on a frozen lake'),
+  shot('markarth-swamp', 'Mist over a marsh near Markarth'),
+  shot('dunmerkiin', 'A Dunmer mage before a word wall'),
+  shot('lit-by-moonlight', 'A rider lit by moonlight'),
+  shot('shadowrend', 'Shadowrend, hanging in the mist'),
+  shot('dungeon-interior', 'Daylight falling into a cave'),
+  shot('totw-wordwall', 'Aurora over the word wall at the Throat of the World'),
+  shot('vaermina', 'The shrine of Vaermina'),
 ]
 
 const GUIDE_CARDS = [
@@ -187,7 +186,7 @@ export function Csvp() {
   return (
     <>
       <ModlistHero
-        image="assets/heroes/csvp-talos.webp"
+        image="assets/heroes/csvp-whiterun-night.webp"
         position="center 45%"
         logo="assets/logos/CSVP.webp"
         logoAlt="CSVP"
@@ -196,7 +195,7 @@ export function Csvp() {
         chips={[
           { label: 'Skyrim AE 1.6.1170' },
           { label: 'by TheConversation' },
-          { label: '1881 mods', gold: true },
+          { label: '1894 mods', gold: true },
           { label: 'An NGVO fork' },
         ]}
       >
@@ -272,7 +271,7 @@ export function Csvp() {
             <div className="section-head">
               <div>
                 <h2 className="h2 head--sub">System requirements</h2>
-                <p className="sub">Two profiles, identical gameplay. The difference is strictly visual and performance.</p>
+                <p className="sub">Two profiles, identical gameplay, one download. The difference is strictly visual and performance.</p>
               </div>
               <SpecToggle<Profile>
                 options={[{ key: 'main', label: 'Main' }, { key: 'perf', label: 'Performance' }]}
@@ -286,7 +285,7 @@ export function Csvp() {
                 { label: 'CPU', value: p.cpu },
                 { label: 'RAM', value: '16 GB' },
                 { label: 'GPU', value: p.gpu, gold: true },
-                { label: 'Peak VRAM use', value: p.vram },
+                { label: 'VRAM target', value: p.vram },
               ]}
             />
             <SizeCards
@@ -349,7 +348,7 @@ export function Csvp() {
               </TroubleTile>
               <DynDolodCrashTile />
               <TroubleTile title="Optional post-game tidying" tone="green">
-                SKSE, ShaderCache and MCM files from Overwrite can go into <strong>CSVP - MCM &amp; INI Settings</strong>; KiLoader files into <strong>KiLoader Output</strong>. The <span className="mono">textures</span> folder is PhotoMode output and always regenerates.
+                SKSE and MCM files from Overwrite can go into <strong>CSVP - MCM &amp; INI Settings</strong>; ShaderCache files into <strong>Shader Cache</strong>. The <span className="mono">textures</span> folder is PhotoMode output and always regenerates.
               </TroubleTile>
               <StuckTile
                 text="Post your Wabbajack or MO2 log in the CSVP channel and someone will take a look."
@@ -377,6 +376,16 @@ export function Csvp() {
                 ))}
               </div>
             </div>
+            <a href={asset('assets/csvp/hotkey-map.webp')} {...ext} className={s.hotkeyMap}>
+              <img
+                src={asset('assets/csvp/hotkey-map.webp')}
+                alt="CSVP keyboard, gamepad and mouse layout"
+                width={1698}
+                height={982}
+                loading="lazy"
+              />
+            </a>
+            <p className={s.hotkeyNote}>M4 and M5 are the mouse side buttons. Click the layout to open it full size.</p>
           </section>
 
           {/* ---- FAQs -------------------------------------------------------- */}
