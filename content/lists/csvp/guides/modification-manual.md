@@ -10,7 +10,8 @@ When customizing a list it can be difficult to know what Outputs need rerunning.
 - If your mod adds *ONLY* new weapons/armors you shouldn't need to rerun any Outputs! Always double check though
 - If your mod adds *ONLY* new animations, you just need to rerun Pandora
 - If your mod adds *ONLY* an NPC(s) and nothing else you may only need to run the HPH Racemenu Synthesis Patch (but do your research)
-- If your mod changes *TEXTURES* and/or *MESHES* you will need to rerun Synthesis, VRAMr (if applicable), ParallaxGen, xLODGen, TexGen, and DynDOLOD
+- If your mod adds new *MODELS*, *MESHES*, or *TEXTURES* to replace existing items you will need to rerun Synthesis, VRAMr (if applicable and ONLY if changing en masse), ParallaxGen, TexGen, and DynDOLOD
+- If your mod changes *LANDSCAPE TEXTURES* and/or *LANDSCAPE MESHES* you will need to rerun Synthesis, VRAMr (if applicable), ParallaxGen, xLODGen, TexGen, and DynDOLOD
 - If your mod makes *LANDSCAPE EDITS* and/or *WORLDSPACE ADDITIONS* you will need to rerun the full Gamut including redoing the Grass Cache
 
 <sup>Remember that these are your final steps, so if you are adding 10 mods you will do any/all of this AFTER ALL TEN ARE INSTALLED not after each mod</sup>
@@ -25,15 +26,17 @@ When you rerun the full gamut of Outputs, the following is the correct order:
 4. TexGen                - *Billboards*
 5. DynDOLOD              - *Dynamic & Object LODs*
 
-**<ins>NOTE:</ins>** If you are using VRAMr, disable it before running ParallaxGen, TexGen and DynDOLOD. If you are planning to precache grass or rerun ACMOS, do them after xLODGen.
+**<ins>NOTE:</ins>** As of CSVP 2.9+, your VRAMr Output must now be disabled before running ParallaxGen. You may re-enable it afterwards. If you are planning to precache grass or rerun ACMOS, do them after xLODGen.
 
-### You will also need to open the Outputs Separator and disable the following mods (see image). I highly recommend noting where their plugins were placed in the right pane of MO2 so you can replicate it with the Outputs you're creating.
+### You will also need to open the Outputs Separator and disable the following mods (see image). I highly recommend noting where their plugins were placed in the right pane of MO2 so you can replicate it with the Outputs you're creating. Furthermore, ensure you temporarily disable 'Terrain Inspector - Seam Patch.esp' in the right pane as well.
 
 ![Image](assets/csvp/disableref.webp)
 
 ## Synthesis
 
 <ins>RUN SYNTHESIS FIRST</ins>. These are your final steps, so if you are adding 10 mods you will do all of this AFTER ALL TEN ARE INSTALLED not after each mod, as it essentially patches plugins to make mods 'talk' to each other correctly. The image below is what CSVP uses and they will be there when you open the program. If you get a "too many masters" error, you can split the patches up into multiple groups. Each Skyrim plugin can only have 254 plugins as its master. Synthesis has a lot of good patches and most have descriptions but these are typically on an as-needed basis when it comes to adding them. Please note that you ***are*** able to run individual patches, instead of the entire group, if you just need something specific!
+
+As of CSVP 2.9+, newer versions of Synthesis may sometimes ask you to 'Build outside MO2'. Navigate to Synthesis.exe outside of MO2 (CSVP/Tools/Synthesis), open it and do nothing. Eventually a message at the bottom will say the build is complete, from there you can close Synthesis, reopen inside MO2 and run as normal. When you finish and close the program MO2 will likely have a pop-up warning about changes made to your Load Order, ALWAYS HIT NO or it will mess your whole list up irredeemably. Place your Synthesis.esp in the Outputs section above 'Terrain Inspector - Seam Patch.esp' if it isn't already, and activate both.
 
 **When updating Synthesis, ensure in the Settings that it points to the Data folder for the modlist (e.g CSVP\Stock Game\Data)**
 
@@ -72,8 +75,10 @@ When generating your Outputs it is not as simple as running the program, closing
 
 ## ParallaxGen
 
-This program is the easiest and fastest of the Modification Steps. The correct settings will auto-populate but refer to the image below if you want to double check. If you converted CSVP to use PBR (Community Shaders users) you probably want to enable that option here, and if you swapped from ENB to CS you will want to uncheck 'Fix Mesh Lighting' in the top right. When the second screen pops up to Sort Mods, make sure 'Lock to MO2 Loose File Order' is checked then hit Apply and Okay.
-![Image](assets/csvp/pgpatchercurrent.webp)
+This program is the easiest and fastest of the Modification Steps. The correct settings will auto-populate but refer to the image below if you want to double check. When the program is finished the output will already be zipped and ready to install!
+
+As of CSVP 3.0+ you must disable 'Rally's Barrels' in the Clutter Separator before running this program or your barrels will be messed up. Place the PGPatcher.esp plugin under FlyingCrowsSSE.esp in the Mod Resources section, and PG_1.esp at the bottom of the Outputs section. Remember to re-enable Rally's Barrels.
+![Image](assets/csvp/pgpatchernew.webp)
 
 ## xLODGen
 
@@ -94,6 +99,14 @@ This will only ever need to be done if you have edited or added a Worldspace, or
 ### Recalculating your Grass Bounds requires the use of Creation Kit which is not included in CSVP. To add the Creation Kit:
 
 - On Steam, install 'Skyrim Special Edition Creation Kit' to the same drive you downloaded Vanilla Skyrim and run it once, selecting yes if prompted to unzip files
+- Downgrade SkyrimSE and the SE CK via the steam console.  Don't use downgrade tools.  Learn how to use the steam console by watching [this video](<https://www.youtube.com/watch?v=UOXU_ALE9MM>).  Use the following depots:
+**SkyrimSE**
+`download_depot 489830 489831 8442952117333549665
+download_depot 489830 489832 8042843504692938467
+download_depot 489830 489833 1914580699073641964`
+**SkyrimSE CK**
+`download_depot 1946180 1946183 9161772268289920525
+download_depot 1946180 1946182 7716046898922594451`
 - Find your Steam Skyrim Install Directory (e.g SteamLibrary/steamapps/common/Skyrim Special Edition) and copy everything except the Data folder into your CSVP Stock Game folder
 - Download [Creation Kit Platform Extended](https://www.nexusmods.com/skyrimspecialedition/mods/71371?tab=files&file_id=678997) and extract its contents into the CSVP Stock Game Folder
 - Open MO2 and from the dropdown menu in the top right, select <Edit...> to bring up the Modify Executables Menu
@@ -102,7 +115,7 @@ This will only ever need to be done if you have edited or added a Worldspace, or
 - In the Arguments section add -D:"C:\CSVP\Stock Game\Data" (obviously swap C: for whatever your drive is)
 - Ensure you check 'Force Load Libraries', hit Apply and OK. __You are now ready to use Creation Kit__
 
-**You are STRONGLY urged to make a new profile for this process and name it 'Grass Cache'. In this Grass Cache profile you will want to disable SkyrimSouls RE in the Gameplay & Systems Changes Separator, as well as EVERYTHING in the ENB (or CS if you use it) Separator, and EVERYTHING IN ALL 3 UI SEPARATORS. When finished Precaching you can simply swap back to your Default Profile and everything you had disabled will be back to normal!**
+**You are STRONGLY urged to make a new profile for this process and name it 'Grass Cache'. In this Grass Cache profile you will want to disable SkyrimSouls RE in the Gameplay & Systems Changes Separator, as well as EVERYTHING in the CS and Effect 11 Separators, and EVERYTHING IN ALL 3 UI SEPARATORS. When finished Precaching you can simply swap back to your Default Profile and everything you had disabled will be back to normal!**
 
 Please [follow Biggie's Guide](https://www.youtube.com/watch?v=jH7co25_JIo&t=12s), it's how I learned and he will explain things far better than I can!
 
@@ -128,7 +141,7 @@ This program is one of the easier ones, settings auto-populate so you will be go
 
 ## DynDOLOD
 
-The correct settings will auto-populate for the most part except for the changes I make to 'man_azura\shrineofazura01.nif' and 'tree', as well as the inserted 'mountain' rule (see the image). You can edit these things by double clicking them, and you add a rule by right clicking and selecting 'Insert'. There are also settings in the DynDOLOD_SSE.ini that have been customized (found in **CSVP\tools\DynDOLOD\Edit Scripts\DynDOLOD**) and are as follows:
+The correct settings will auto-populate for the most part except for the rule changes I make to 'man_azura\shrineofazura01.nif', 'tree', and 'mountain' (see the image). You can find the first two and edit them by double clicking them, for 'mountain' you must add the rule by right clicking and selecting 'Insert'. There are also settings in the DynDOLOD_SSE.ini that have been customized (found in **CSVP\tools\DynDOLOD\Edit Scripts\DynDOLOD**) and are as follows:
 
 ```
 ; Billboard template to use for grass LOD billboards created from "normal" grass without normal map textures
@@ -170,35 +183,17 @@ ComplexGrassBacklightMask=50
 NOTE: [Biggie's Guide](https://www.youtube.com/watch?v=nLVNXkxhJxI&t=923s) covers TexGen and DynDOLOD together, I highly recommend watching it!
 ![Image](assets/csvp/maindyndo.webp)
 
-## ENB - HOW TO CHANGE ENBs
-
-### CSVP comes with 'Dawnfire Reborn' enabled on both versions, but Main users also have the choice to switch to the optional 'Cabbage ENB'!
-
-To do this:
-- Navigate to the ENB Separator
-- Ensure the Standard DALC Fix Preset, Silent Horizons 2 Shader Core, and Cabbage ENB are all checked
-- Uncheck Dawnfire Reborn
-- Navigate to the Outputs Separator, find the mod 'ENB Cache'
-- Open 'ENB Cache' in Explorer and delete the Root folder
-   - Every time you swap ENBs you must delete that folder
-   - Next time you open/close the game a new Root folder will generate in your Overwrite
-   - Place your newly generated Root folder back in the ENB Cache mod
-
-**NOTE:** Some ENBs (like Dawnfire) have esp plugins that enter the load order and removing them by switching ENBs will trigger warnings in-game. You're free to ignore these warnings, though I normally recommend finding the right ENB *before* starting your playthrough. It can also be helpful to make new profiles for each ENB, ensuring each playthrough has its own tone!
-
-<sup>Users looking to switch back to Dawnfire - see the note attached to the mod regarding plugin placement</sup>
-
-## ENB - HOW TO ADD NEW ENBs
+## EFFECT 11 - HOW TO ADD NEW ENBs
 
 **With Root Builder an ENB can be setup like a Mod! Let's setup Rudy ENB to show the process:**
 
-**Step 1:** Reading - When you choose the ENB you'd like (in this case Rudy) you have to go over it's requirements and ensure you have everything it needs to work properly. You can lookup mods in your Organizer with the Search Bar in the bottom right of the respective Pane, in Rudys case we only need what's on the Nexus Page!
+**Step 1:** Reading - When you choose the ENB you'd like ,in this case Rudy, you have to go over it's requirements and ensure you have everything it needs to work properly (Note that Effect 11 can not handle presets that rely on DALC or Silent Horizons 2). You can lookup mods in your Organizer with the Search Bar in the bottom right of the respective Pane to check that you have what's required, in Rudys case we only need what's on the Nexus Page!
 
-**Step 2:** Preparing - Create an Empty Mod and name it 'Rudy ENB', within this new Mod make a folder named 'Root'. Place this empty 'Rudy ENB' mod in your ENB Separator and Enable it. Take this time to Disable any other ENBs and their requirements that would otherwise conflict (in Rudys case this means disabling KreatE and the DALC Fix Presets in the ENB Separator), as well as opening the ENB Cache mod in the Outputs Separator and deleting the Root folder.
+**Step 2:** Preparing - Create an Empty Mod and name it 'Rudy Effect 11 Preset', within this new Mod make a folder named 'Root'. Place this empty 'Rudy Effect 11 Preset' mod in your Effect 11 Separator above 'Shader Cache' and Enable it. Take this time to Disable any other Effect 11 Presets, as well as opening the Shader Cache mod and deleting the ShaderCache folder.
 
 **Step 3:** Installing - Start with any files you can select 'Mod Manager Download' as they often contain FOMOD Installer Menus with options for you to choose. Match the name of the file you're installing to your created Empty Mod so you can opt to Merge them. If any plugins appear in the right pane, try and place them as high as possible without them conflicting with anything (in Rudys case we place the plugin in the Weather Separator under the other NAT Plugins so it wins). For Manual files you will open your created mod with Explorer and place the main files in the 'Root' folder you made earlier (for Rudy ENB these main files are the enbseries folder, enbseries ini, and enblocal ini).
 
-**That's it!** You can now have multiple ENBs and swap between them on the fly, but beware that <ins>some ENBs (like Dawnfire) have esp plugins that enter the load order and removing them by switching ENBs will trigger warnings in-game!</ins> You may ignore these warnings, but are nonetheless encouraged to find a look that suits you best before jumping in.
+**That's it!** You can now have multiple Presets and swap between them on the fly (as simple as checking one, unchecking the other, and clearing your Shader Cache), but beware that __some ENBs (like Rudy) have esp plugins that enter the load order and removing them by switching Presets will trigger warnings in-game!__ You may ignore these warnings, but are nonetheless encouraged to find a look that suits you best before jumping in.
 
 ## PANDORA
 
@@ -207,8 +202,9 @@ The Pandora Behaviour Engine handles all the newly added animations and it is th
 ## OPTIONS FOR INCREASING FPS
 
 **Easiest:**
+- Adjust upscaling settings in the Community Shaders Menu
 - Reinstall 'SSE FPS Stabilizer' in the Optional Separator and choose a more aggressive Optimization option
-- Enable FrameGen in the Optional Separator (This will also require reinstalling SSE FPS Stabilizer)
+- Enable NVIDIA SmoothMotion/AMD FluidMotion OR Enable FrameGen in the Community Shaders Menu (This will also require reinstalling SSE FPS Stabilizer)
 - Disable Grass LODs (Main users)
 - Optimize your computer (make sure no other games are running in the background, check task manager for resource intensive apps, etc.)
 
