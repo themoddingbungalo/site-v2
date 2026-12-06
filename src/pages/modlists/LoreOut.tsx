@@ -10,7 +10,7 @@ import { SectionNav, type SectionNavItem } from '../../components/ui/SectionNav'
 import { SpecCards } from '../../components/ui/Specs'
 import { FeatureCard } from '../../components/ui/Steps'
 import { Tile } from '../../components/ui/Tile'
-import { readmePath } from '../../data/modlists'
+import { modlistBySlug, readmePath } from '../../data/modlists'
 import { ext, pageTitle, site } from '../../data/site'
 import styles from './LoreOut.module.css'
 
@@ -80,7 +80,7 @@ export function LoreOut() {
   return (
     <>
       <ModlistHero
-        image="assets/heroes/loreout.webp"
+        image={modlistBySlug.loreout.hero}
         position="center 45%"
         scrimClassName={styles.scrim}
         logo="assets/logos/LoreOut.webp"

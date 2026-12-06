@@ -11,7 +11,7 @@ import { SectionNav, type SectionNavItem } from '../../components/ui/SectionNav'
 import { SizeCards, SpecCards, SpecToggle } from '../../components/ui/Specs'
 import { KeyRows, Tile } from '../../components/ui/Tile'
 import { YouTubeEmbed } from '../../components/ui/YouTubeEmbed'
-import { readmePath } from '../../data/modlists'
+import { modlistBySlug, readmePath } from '../../data/modlists'
 import { ext, pageTitle, site } from '../../data/site'
 import styles from './Dngg.module.css'
 
@@ -114,7 +114,7 @@ export function Dngg() {
   return (
     <>
       <ModlistHero
-        image="assets/logos/DNGG.webp"
+        image={modlistBySlug.dngg.hero}
         position="center 45%"
         scrimClassName={styles.scrim}
         className={styles.hero}

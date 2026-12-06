@@ -21,6 +21,9 @@ export interface Modlist {
   /** Cover art for the home card. These are the lists' own lockups, in whatever shape
    *  their authors made them, so the card mounts them whole rather than cropping. */
   cover: string
+  /** Background art for the list page's hero, also used behind the logo in its
+   *  link-preview image when the cover is not an opaque landscape image (scripts/og.mjs). */
+  hero: string
   logo: string
   /** Markdown file under content/, or null when the list is documented elsewhere. */
   readme: string | null
@@ -40,6 +43,7 @@ export const modlists: Modlist[] = [
     blurb: 'Modern action combat plus deep roleplaying via EnaiRim and Requiem, with hundreds of custom patches.',
     tagline: 'Roleplaying',
     cover: 'assets/logos/LoreRim-cover.webp',
+    hero: 'assets/heroes/lorerim-cover.webp',
     logo: 'assets/logos/LoreRim.webp',
     readme: null,
     badge: 'Most popular',
@@ -55,6 +59,7 @@ export const modlists: Modlist[] = [
     blurb: 'Next Gen Visual Overhaul — a visuals-and-bugfix baseline under 300 plugins, leaving 210+ slots for your own build.',
     tagline: 'Visual baseline',
     cover: 'assets/logos/NGVO-cover.webp',
+    hero: 'assets/heroes/ngvo-hero.webp',
     logo: 'assets/logos/NGVO.webp',
     readme: 'lists/ngvo/readme.md',
     badge: 'Best base',
@@ -70,6 +75,7 @@ export const modlists: Modlist[] = [
     blurb: 'Hardcore perma-death Skyrim with 3BFTweaks gameplay and a full visual overhaul. Punishing and gorgeous.',
     tagline: 'Hardcore',
     cover: 'assets/logos/Ghoulified-cover.webp',
+    hero: 'assets/heroes/ghoulified-stones.webp',
     logo: 'assets/logos/Ghoulified.webp',
     readme: 'lists/ghoulified/readme.md',
   },
@@ -84,6 +90,7 @@ export const modlists: Modlist[] = [
     blurb: '800+ mods rebuilding the Commonwealth — modern gunplay, skills and perks restored, lore-friendly gear everywhere.',
     tagline: 'Fallout 4',
     cover: 'assets/logos/LoreOut.webp',
+    hero: 'assets/heroes/loreout.webp',
     logo: 'assets/logos/LoreOut.webp',
     readme: 'lists/loreout/readme.md',
   },
@@ -98,6 +105,7 @@ export const modlists: Modlist[] = [
     blurb: "Colloquy's Skyrim Vanilla Plus. A fresh coat of paint on NGVO visuals — no new lands, no followers, zero MCM fiddling.",
     tagline: 'Vanilla plus',
     cover: 'assets/logos/CSVP-cover.webp',
+    hero: 'assets/heroes/csvp-whiterun-night.webp',
     logo: 'assets/logos/CSVP.webp',
     readme: 'lists/csvp/readme.md',
   },
@@ -112,6 +120,7 @@ export const modlists: Modlist[] = [
     blurb: 'Requiem with Bruma, Wyrmstooth and VIGILANT. Demands you plan your fights, without being painful for its own sake.',
     tagline: 'Requiem',
     cover: 'assets/logos/DNGG.webp',
+    hero: 'assets/logos/DNGG.webp',
     logo: 'assets/logos/DNGG.webp',
     readme: 'lists/dngg/readme.md',
   },

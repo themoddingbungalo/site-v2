@@ -18,7 +18,7 @@ import {
   NotWhitelistedTile,
   SkyrimRequirements,
 } from '../../content/install'
-import { readmePath } from '../../data/modlists'
+import { modlistBySlug, readmePath } from '../../data/modlists'
 import { ext, pageTitle, site } from '../../data/site'
 
 const NAV = [
@@ -118,7 +118,7 @@ export function Ngvo() {
   return (
     <>
       <ModlistHero
-        image="assets/heroes/ngvo-hero.webp"
+        image={modlistBySlug.ngvo.hero}
         position="center 38%"
         logo="assets/logos/NGVO.webp"
         logoAlt="NGVO"

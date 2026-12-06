@@ -42,7 +42,7 @@ Requires Node 24 (or any current LTS).
 ```bash
 npm ci            # first time, and after any package.json change
 npm run dev       # http://localhost:5173 with hot reload
-npm run build     # type-checks, builds into dist/ and writes the SPA 404 fallback
+npm run build     # type-checks, builds into dist/, writes the SPA 404 fallback and link previews
 npm run preview   # serve the production build locally
 ```
 
@@ -92,3 +92,11 @@ author, and only the links they actually have (`youtube`, `nexus`, `patreon`, `k
 Pushing to `main` runs the Pages workflow, which builds with the base path GitHub
 reports (`/site-v2/` on the project URL, `/` on a custom domain) and deploys `dist/`.
 Deep links work because `dist/404.html` is a copy of the app shell.
+
+Each modlist page also gets a link preview (the card Discord, Twitter and others
+show when the URL is pasted). `scripts/og.mjs` runs after the build and writes
+`dist/modlists/<slug>.html`, the app shell with that list's title, blurb and
+`og:image`, plus a 1200x630 JPEG in `dist/og/`. The image is the list's `cover` when
+that is an opaque landscape image, otherwise its `logo` over its `hero`, both from
+`src/data/modlists.ts`. Change a cover there and the preview follows on the next
+deploy. Unfurlers cache previews, so an old one can linger for a while.

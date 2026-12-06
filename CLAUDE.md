@@ -123,6 +123,16 @@ the home page, which closes on its own full-bleed Join the Bungalo art.
 home cards, footer, read me routes and guide routes. Adding a list or guide is a data
 entry plus (for lists) a page component and a route in `src/App.tsx`.
 
+A modlist's `hero` is the page hero's background and, with `cover` and `logo`, feeds
+its link preview. `scripts/og.mjs` (run from `postbuild.mjs`) writes
+`dist/modlists/<slug>.html` with that list's OG tags and a 1200x630 `dist/og/<slug>.jpg`:
+the cover if it is an opaque landscape image, otherwise the logo over a darkened hero.
+GitHub Pages serves the `.html` at the extensionless URL with a 200, so those routes no
+longer fall through to `404.html`. `og:image` needs an absolute URL, which the workflow
+passes as `SITE_URL` from `configure-pages`' `base_url`; a local build points at
+`localhost:4173` instead. Test a generated page with `npx serve dist` (which maps
+extensionless URLs), not `vite preview`, where `/modlists/csvp.html` hits the router's 404.
+
 A `Guide` is one of two kinds and carries exactly one of the two fields that say which:
 `list` for a guide a modlist author owns (markdown under `content/lists/<list>/guides/`),
 or `section` for a tool guide that belongs to no list (markdown under `content/guides/`,
