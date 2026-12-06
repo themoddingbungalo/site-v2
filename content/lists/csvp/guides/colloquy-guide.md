@@ -14,7 +14,7 @@
 
 *What Vampire Menace?* - In the base game you're approached at Level 10 to quell the "Vampire Menace", but there is a great chance you haven't even SEEN a Vampire yet! Now you must complete 'Laid to Rest' (the Morthal side quest) and uncover a plot by the Vampires to enslave whole towns. Once you're exposed to the menace firsthand Durak will find you in the days following, but this is not your only way to start Dawnguard - notes can be found in certain Inns that will point the player to Dimhollow Crypt, allowing for a roleplay friendly start for the more vampirically inclined.
 
-*Honor is earned* - The Companions are an order of warriors that value mettle, so there is a good chance they wont give you a second look on a new playthrough! Aela will ignore you if you don't help them at Pelagia Farm, and Vilkas will scoff at you wanting to join if you are lower than Level 10. Prove yourself and bring Honor to the Companions through their side quests for them to trust you and progress the storyline - It takes 10 Jobs to be Initiated, another 10 to join The Circle, and a further 5 to finish the Storyline. You no longer are required to be a Werewolf, but if you wish to be Harbinger you must progress a combat skill to 75 and help Kodlak with his final wish.
+*Honor is earned* - The Companions are an order of warriors that value mettle, so there is a good chance they wont give you a second look on a new playthrough! Aela will ignore you if you don't help them at Pelagia Farm, and Vilkas will scoff at you wanting to join if you are lower than Level 10. Prove yourself and bring Honor to the Companions through their side quests for them to trust you and progress the storyline - It takes 10 Jobs to be Initiated, another 10 to join The Circle, and a further 5 to finish the Storyline (You can take multiple jobs at once). You no longer are required to be a Werewolf, but if you wish to be Harbinger you must progress a combat skill to 75 and help Kodlak with his final wish.
 
 ## Questlines and Roleplay Pt. 2
 **In CSVP player expression has been emphasized, potentially making for new opportunities...**
@@ -32,9 +32,18 @@
 
 *Make use of Master Craftsmen* - Got the materials and the gold for a nice upgrade but forgot to actually level the skill? Speak with the artisans and craftsmen of the area to commission your piece, a Courier will find you in the days following when your order is complete. Smithing and Enchanting aren't the only services in Skyrim, have an Alchemist appraise an ingredient and teach you it's effects or even have stolen items laundered to sanctify them! (Guild Members only)
 
-*This Mead empty YEET* - Even in a literal sense, interaction is improved. If you're a fan of The Last of Us, you'll love to know that you can throw things in CSVP and they will distract/entice enemies within earshot (bricks and bottles not included) adding a new way to manipulate your foes into a clever trap, or just sneak past.
+*This Mead empty YEET* - Even in a literal sense, interaction is improved; Melee, projectiles, and telekinesis can all activate levers/buttons for a new approach to a familiar location, and if you're a fan of The Last of Us you'll love to know that you can throw things in CSVP (hold/release R while grabbing something) and they will distract enemies within earshot! This adds a new way to manipulate your foes into a clever trap, or just sneak past.
 
-*Lockpick No More!* - Lockpicking is no longer your only means of access to loot if you have a keen eye! Many Bandit Hideouts, Caves, and Dungeons will have hidden keys that can access the Chests within. These keys can be hidden in places, in containers, on people, etc so remain perceptive!
+## Locks & Looting
+**Lockpicking is no longer your only means of access to loot...**
+
+*I spy with my little eye* - There is now a chance for Bandit Hideouts, Caves, and Dungeons to have hidden keys that can access the Chests within. These keys can be under things, on bodies, in containers, and more so remain perceptive!
+
+*This is beneath me* - No self respecting Mage should have to hunch over and toil with picks! Thanks to Mysticism you can now find/purchase spells that allow you to unlock anything at or below a given level. These spells belong to and are affected by the Alteration tree.
+
+*Percussive solutions* - You may also bash open locks if you have one of the required Perks in the 1H or 2H Skill Tree as well as adequate strength for the level of lock! The strength formula is (2 * current Health) + current Stamina, and the required Strength is (in order) 450, 550, 650, 800, 1200. Warhammers have a x2 multiplier and you will see an icon if you are able to break the lock.
+
+*You thought you were safe?* - Menus do not halt the world around you in CSVP! Going into your inventory or attempting to loot a downed enemy mid-fight is now a calculated risk you take, not a reprieve from the chaos. Your favourites tab slows time to 25% so make effective use of that as well as hotkeys to avoid menu related deaths.
 
 ## Combat & Enemy Interaction
 **Combat has gotten a facelift in CSVP! You have a plethora of new options, but your foes have them as well...**
@@ -54,7 +63,7 @@
 
 *Traversal reimagined* - With Master the Summit, Ferries of Skyrim, and Journeyman the world is more explorable than ever! Rafts, boats, and icebergs are placed all over Skyrim as seamless ways to travel over bodies of water, and new footpaths through the mountains add a revived sense of verticality. For those feeling road weary, find or purchase Travel Packs for a single use, immersive Fast Travel!
 
-*Horses are a Nord's best friend* - With Simplest Horses, everything is handled through a single hotkey (H) so your horse can follow you (Tap H), teleport to you (Hold H), and even hold things for you (Tap H on Horse). Delay the next trip back into town with your faithful hooved friend!
+*Horses are a Nord's best friend* - With Simplest Horses, nearly everything is handled through a single hotkey (H) so your horse can follow you (Tap H), teleport to you (Hold H), and even hold things for you (Tap H on Horse). Furthermore, if you set a Blue Map Marker and then press B on Horseback they will take over and get you there no inputs needed (mileage may vary). Delay the next trip back into town with your faithful hooved friend!
 
 ## Inns and Taverns
 **Inns and Taverns are now bustling Hubs of life & information with an immersive twist...**
@@ -108,4 +117,4 @@
 
 *Skill Issue* - Combat is not the only piece of the difficulty puzzle, and in CSVP you will have to engage with the world on it's terms. Levelling is now tied to exploration so your skills are a separate thing you have to actively work at; Hone your craftsmanship through mining & smelting, brave the wilds and harvest in the furthest reaches to up your alchemical knowledge, or even just spend some time hitting a practice dummy to work on your swing. There are caps in place to prevent a skill from outpacing your character's level, but the levelling curve has been adjusted so that you should never feel plateaued!
 
-*Death Comes For All* - Eventually we all get overwhelmed, and Sovngarde awaits. CSVP has a Death Alternative system called Soul Resurrection; Upon death you will not be sent back to a save, nor will you respawn at a camp, instead you will simply get back up after a short time. This is not without consequence though as your foes will all have their health pools reset and you will be struck with an injury debuff! Whether you choose to stick it out or retreat to fight another day is up to you, but your injuries will persist until you either wait 8 hours, Rest in a bed, or use filled Soul Gems to do a Soul Restoration (found in your Powers menu).
+*Death Comes For All* - Eventually we all get overwhelmed, and Sovngarde awaits. CSVP has a Death Alternative system called Soul Resurrection; Upon death you will not be sent back to a save, nor will you respawn at a camp, instead you will simply get back up after a short time. This is not without consequence though as your foes will all have their health pools reset and you will be struck with an injury debuff! Whether you choose to stick it out or retreat to fight another day is up to you, but your injuries will persist until you either wait 8 hours, Rest in a bed, or use filled Soul Gems to do a Soul Restoration (found in your Powers menu). If your character freezes in place upon respawn, the Soul Resurrection MCM has an 'Unstuck Me' button!
