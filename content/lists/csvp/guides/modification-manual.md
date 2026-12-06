@@ -75,7 +75,7 @@ When generating your Outputs it is not as simple as running the program, closing
 
 ## ParallaxGen
 
-This program is the easiest and fastest of the Modification Steps. The correct settings will auto-populate but refer to the image below if you want to double check. When the program is finished the output will already be zipped and ready to install!
+This program is the easiest and fastest of the Modification Steps. The correct settings will auto-populate but refer to the image in the Discord FAQ if you want to double check. When the program is finished the output will already be zipped and ready to install!
 
 As of CSVP 3.0+ you must disable 'Rally's Barrels' in the Clutter Separator before running this program or your barrels will be messed up. Place the PGPatcher.esp plugin under FlyingCrowsSSE.esp in the Mod Resources section, and PG_1.esp at the bottom of the Outputs section. Remember to re-enable Rally's Barrels.
 ![Image](public/assets/csvp/pgpatchernew.webp)
