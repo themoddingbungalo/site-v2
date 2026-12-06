@@ -18,7 +18,7 @@ import {
   SkyrimRequirements,
   UpdatingTile,
 } from '../../content/install'
-import { readmePath } from '../../data/modlists'
+import { modlistBySlug, readmePath } from '../../data/modlists'
 import { ext, pageTitle, site } from '../../data/site'
 import styles from './Ghoulified.module.css'
 
@@ -105,7 +105,7 @@ export function Ghoulified() {
     <>
       <ModlistHero
         scrimClassName={styles.scrim}
-        image="assets/heroes/ghoulified-stones.webp"
+        image={modlistBySlug.ghoulified.hero}
         position="center 50%"
         logo="assets/logos/Ghoulified.webp"
         logoAlt="Ghoulified Reality"

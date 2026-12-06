@@ -6,6 +6,7 @@ import { ModlistHero } from '../../components/ui/ModlistHero'
 import { SectionNav } from '../../components/ui/SectionNav'
 import { KeyRows, type KeyRow } from '../../components/ui/Tile'
 import { YouTubeEmbed } from '../../components/ui/YouTubeEmbed'
+import { modlistBySlug } from '../../data/modlists'
 import { asset, ext, pageTitle, site } from '../../data/site'
 import styles from './LoreRim.module.css'
 
@@ -40,7 +41,7 @@ export function LoreRim() {
   return (
     <>
       <ModlistHero
-        image="assets/heroes/lorerim-cover.webp"
+        image={modlistBySlug.lorerim.hero}
         position="center 42%"
         logo="assets/logos/LoreRim.webp"
         logoAlt="LoreRim"

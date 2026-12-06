@@ -20,7 +20,7 @@ import {
   SkyrimRequirements,
 } from '../../content/install'
 import { guidePath } from '../../data/guides'
-import { readmePath } from '../../data/modlists'
+import { modlistBySlug, readmePath } from '../../data/modlists'
 import { asset, ext, pageTitle, site } from '../../data/site'
 import s from './Csvp.module.css'
 
@@ -186,7 +186,7 @@ export function Csvp() {
   return (
     <>
       <ModlistHero
-        image="assets/heroes/csvp-whiterun-night.webp"
+        image={modlistBySlug.csvp.hero}
         position="center 45%"
         logo="assets/logos/CSVP.webp"
         logoAlt="CSVP"
