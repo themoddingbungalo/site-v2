@@ -94,7 +94,7 @@ export const modlists: Modlist[] = [
     game: 'Skyrim SE',
     gameShort: 'Skyrim',
     author: 'TheConversation',
-    size: '~325 GB',
+    size: '~390 GB',
     blurb: "Colloquy's Skyrim Vanilla Plus. A fresh coat of paint on NGVO visuals — no new lands, no followers, zero MCM fiddling.",
     tagline: 'Vanilla plus',
     cover: 'assets/logos/CSVP-cover.webp',

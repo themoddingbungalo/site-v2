@@ -46,3 +46,6 @@
 .hotkeyRow { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--bg-card); padding: 16px 20px; }
 .hotkeyLabel { font-size: 16px; color: var(--text-2); }
 .keycap { flex: 0 0 auto; font-family: var(--font-mono); font-size: 13.5px; background: var(--gold-14); border: 1px solid var(--gold-30); border-radius: 6px; padding: 5px 10px; color: var(--gold-light); }
+.hotkeyMap { display: block; margin-top: 24px; border: 1px solid var(--hair-09); border-radius: 12px; overflow: hidden; }
+.hotkeyMap img { display: block; width: 100%; height: auto; }
+.hotkeyNote { margin-top: 12px; font-size: 14px; color: var(--text-3); }
